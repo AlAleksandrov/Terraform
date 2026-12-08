@@ -50,6 +50,11 @@ jobs:
       - name: Checkout the repository
         uses: actions/checkout@v4
 
+      - name: Login to AZURE CLI
+        uses: azure/login@v1
+        with:
+         creds: ${{ secrets.AZURE_CREDENTIALS }}
+
       - name: Download terraform Plan
         uses: actions/download-artifact@v7
         with:
